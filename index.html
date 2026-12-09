@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English Sentence Corrector</title>
+  <script type="module" crossorigin src="./assets/index-5dDazd66.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-yyvvbKFW.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>English Sentence Corrector</h1>
+      <p class="subtitle">Powered by <a href="https://huggingface.co/sydneyfong/qwen3-english-correction" target="_blank" rel="noopener">Qwen3-0.6B (fine-tuned)</a> &mdash; runs entirely in your browser</p>
+    </header>
+
+    <section id="model-status" class="model-status">
+      <div id="status-indicator" class="status-indicator idle"></div>
+      <div id="status-text">Loading model&hellip;</div>
+      <div id="status-progress" class="progress-bar hidden">
+        <div id="status-progress-fill" class="progress-fill"></div>
+      </div>
+    </section>
+
+    <section class="main-area">
+      <div class="panel input-panel">
+        <label for="input-text">Paste your document</label>
+        <textarea id="input-text" placeholder="Paste English text here. The model will correct grammar, word choice, and phrasing sentence by sentence." disabled>I go to visit my uncle last week. 我食咗好多蛋糕. I very like him.</textarea>
+        <div class="actions">
+          <button id="btn-correct" disabled>Correct</button>
+          <button id="btn-clear" disabled>Clear</button>
+          <button id="btn-cache" title="Clear cached model and reload">Clear cache</button>
+        </div>
+      </div>
+
+      <div class="panel output-panel">
+        <label>Corrected output</label>
+        <div id="output-area" class="output-area">
+          <p class="placeholder-text">Corrections will appear here.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>Model: sydneyfong/qwen3-english-correction (0.6B, Q8_0). All inference runs client-side via WebAssembly + WebGPU. No data leaves your browser.</p>
+    </footer>
+  </div>
+
+</body>
+</html>
