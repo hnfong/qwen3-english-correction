@@ -1,5 +1,6 @@
 import { loadModel, correctSentence, isModelLoaded, clearCache, reloadModel } from './model.js';
 import { splitSentences, isCorrectable } from './sentences.js';
+import { diffWords } from 'diff';
 
 // DOM elements
 const statusIndicator = document.getElementById('status-indicator');
@@ -59,6 +60,29 @@ async function init() {
   }
 }
 
+function renderDiff(original, corrected) {
+  const parts = diffWords(original, corrected);
+  const frag = document.createDocumentFragment();
+
+  for (const part of parts) {
+    if (part.added) {
+      const span = document.createElement('span');
+      span.className = 'diff-add';
+      span.textContent = part.value;
+      frag.appendChild(span);
+    } else if (part.removed) {
+      const span = document.createElement('span');
+      span.className = 'diff-del';
+      span.textContent = part.value;
+      frag.appendChild(span);
+    } else {
+      frag.appendChild(document.createTextNode(part.value));
+    }
+  }
+
+  return frag;
+}
+
 function renderResults(results) {
   outputArea.innerHTML = '';
 
@@ -75,27 +99,17 @@ function renderResults(results) {
     badge.className = `badge ${changed ? 'fixed' : 'ok'}`;
     badge.textContent = changed ? 'FIXED' : 'OK';
 
+    const textEl = document.createElement('div');
+    textEl.className = 'corrected-text';
+
     if (changed) {
-      const origEl = document.createElement('div');
-      origEl.className = 'original';
-      origEl.textContent = original;
-
-      const corrEl = document.createElement('div');
-      corrEl.className = 'corrected-text';
-      corrEl.textContent = corrected;
-
-      card.appendChild(badge);
-      card.appendChild(origEl);
-      card.appendChild(corrEl);
+      textEl.appendChild(renderDiff(original, corrected));
     } else {
-      const corrEl = document.createElement('div');
-      corrEl.className = 'corrected-text';
-      corrEl.textContent = corrected;
-
-      card.appendChild(badge);
-      card.appendChild(corrEl);
+      textEl.textContent = corrected;
     }
 
+    card.appendChild(badge);
+    card.appendChild(textEl);
     outputArea.appendChild(card);
   }
 }
