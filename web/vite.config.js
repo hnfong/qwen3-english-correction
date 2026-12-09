@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 
 export default defineConfig({
-  base: '/qwen3-english-correction/',
+  base: './',
   server: {
     port: 3000,
     headers: {
