@@ -101,8 +101,14 @@ function renderResults(results) {
 }
 
 async function handleCorrect() {
+  // If model is not loaded, reload it first
+  if (!modelReady) {
+    await handleReloadModel();
+    return;
+  }
+
   const text = inputText.value.trim();
-  if (!text || !modelReady) return;
+  if (!text) return;
 
   const sentences = splitSentences(text).filter(isCorrectable);
   if (sentences.length === 0) {
@@ -152,19 +158,11 @@ async function handleCorrect() {
   enableUI();
 }
 
-function handleClear() {
-  inputText.value = '';
-  outputArea.innerHTML = '<p class="placeholder-text">Corrections will appear here.</p>';
-}
-
-async function handleClearCache() {
+async function handleReloadModel() {
   disableUI();
-  setStatus('loading', 'Clearing cache…', true);
+  setStatus('loading', 'Downloading model (~600MB)…', true);
 
   try {
-    await clearCache();
-    setStatus('loading', 'Re-downloading model (~600MB)…', true);
-
     await reloadModel((loaded, total) => {
       if (total > 0) {
         const pct = Math.round((loaded / total) * 100);
@@ -174,10 +172,33 @@ async function handleClearCache() {
     });
 
     modelReady = true;
-    setStatus('ready', 'Cache cleared. Model reloaded and ready.');
+    btnCorrect.textContent = 'Correct';
+    setStatus('ready', 'Model loaded and ready.');
     enableUI();
   } catch (err) {
-    console.error('Failed to clear cache / reload model:', err);
+    console.error('Failed to reload model:', err);
+    setStatus('error', `Error: ${err.message}`);
+    enableUI();
+  }
+}
+
+function handleClear() {
+  inputText.value = '';
+  outputArea.innerHTML = '<p class="placeholder-text">Corrections will appear here.</p>';
+}
+
+async function handleClearCache() {
+  disableUI();
+  setStatus('loading', 'Clearing cache…');
+
+  try {
+    await clearCache();
+    modelReady = false;
+    btnCorrect.textContent = 'Reload model';
+    setStatus('ready', 'Cache cleared. Click "Reload model" to re-download.');
+    enableUI();
+  } catch (err) {
+    console.error('Failed to clear cache:', err);
     setStatus('error', `Error: ${err.message}`);
     enableUI();
   }
