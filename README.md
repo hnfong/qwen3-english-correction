@@ -4,6 +4,8 @@
 not take any moral responsibility for anything in this repo. There's also a
 short discussion at the end of this README that is written by a human (me).)
 
+(There is a demo of this model in action in https://hnfong.github.io/qwen3-english-correction )
+
 Fine-tunes of **Qwen3-1.7B** and **Qwen3-0.6B** that correct badly written English
 sentences — the kind produced by Cantonese L1 speakers editing an English
 dictionary (translationese, grammar slips, Chinglish collocations). Full
